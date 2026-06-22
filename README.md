@@ -328,35 +328,24 @@ React Frontend
 - Prometheus
 - Grafana
 - Loki
-- Alloy
+- Grafana Alloy
 
-수집 기준(코드 기준):
+수집 기준:
 
-- Spring 메트릭: `host.docker.internal:18080/actuator/prometheus`, `18081` 슬롯
-- FastAPI 메트릭: `host.docker.internal:19000/metrics`, `19001` 슬롯
-- 로그 수집: Alloy -> Loki 전송
-- 대시보드: Grafana provisioning으로 `BridgeWork Overview` 자동 로딩
+- Spring 메트릭, FastAPI 메트릭
+- 로그 수집: Grafana Alloy -> Loki 전송
+- 대시보드: Grafana provisioning으로 `BridgeWork Overview` 자동 로딩
 
 ### 실시간 알림
 
-- Spring 애플리케이션 알림: `SPRING_BOT_DISCORD_WEBHOOK_URL`
-  - 동기화 시작/완료/실패
-  - 회원가입 이벤트
-  - 관리자 계정 잠금
-  - Unhandled Exception
-  - 시스템 헬스체크 장애/복구
-- 인프라 알림: `INFRA_ALERT_DISCORD_WEBHOOK_URL`
-  - Grafana Alerting contact point로 Discord 전송
-
-### 보안 운영 원칙(현재 코드 반영)
-
-- Spring Security + JWT 기반 stateless 인증
-- OAuth 소셜 로그인(카카오/네이버)
-- CORS 허용 도메인 화이트리스트 관리
-- Redis 기반 API Rate Limit
-- HSTS/Frame-Deny/Content-Type-Options 보안 헤더 적용
-- OCR 업로드 파일 MIME/PDF 시그니처/용량 검증 후 중계
-- 운영 시크릿은 환경변수로 분리(`application-prod.yml` `${...}`)
+- Spring 애플리케이션 알림
+    - 동기화 시작/완료/실패
+    - 회원가입 이벤트
+    - 관리자 계정 잠금
+    - Unhandled Exception
+    - 시스템 헬스체크 장애/복구
+- 인프라 알림
+    - Grafana Alerting contact point로 Discord 전송
 
 ## 역할분담
 * 박민정 (Leader): Frontend, FastAPI Development
