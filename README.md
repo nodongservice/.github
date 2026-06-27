@@ -21,7 +21,7 @@ React Frontend
   -> Spring Backend
   -> FastAPI AI Server
   -> PostgreSQL/PostGIS + Redis
-  -> OpenAI API / ODsay API / 공공데이터 API
+  -> OpenAI API / 공공데이터 API
 ```
 
 ## 운영
@@ -66,7 +66,7 @@ React Frontend
 - 스코어링 계산, 추천 순위 산출, LLM 설명 생성
 - 포트폴리오 PDF OCR + LLM 기반 프로필 초안 생성
 - PostgreSQL 직접 조회(공고/공공데이터)
-- 접근성 점수 산정 시 ODsay 대중교통 소요시간 메타데이터 활용
+- 접근성 점수 산정 시 Bridgework 내부 대중교통 유사 추정 메타데이터 활용
 
 ---
 
@@ -287,7 +287,7 @@ React Frontend
 | 장애 지원 적합도 | 한국장애인고용공단_장애인 표준사업장 실시간 조회 ([15119304](https://www.data.go.kr/data/15119304/openapi.do)), 한국장애인고용공단_장애인 구인 실시간 현황 ([15117692](https://www.data.go.kr/data/15117692/openapi.do)) | 표준사업장: `compName`, `compBizNo`, `compRegNo`, `compTypeNm`, `authDate`, `cancelDate`, `compCert` / 공고: `enterType`, `jobNm`, `compAddr` | 필수: 장애 유형, 장애 정도, 장애인 등록 여부 / 선택: 필요 지원사항, 상세 장애 설명, 보조기기 |
 | 업무환경 적합도 | 한국장애인고용공단_장애인 구인 실시간 현황 ([15117692](https://www.data.go.kr/data/15117692/openapi.do)) | `envBothHands`, `envEyesight`, `envLstnTalk`, `envHandWork`, `envLiftPower`, `envStndWalk`, `jobNm` | 필수: 장애 유형, 장애 정도 / 선택: 상세 장애 설명, 보조기기, 이동 가능 범위 |
 | 기업 안정성/채용 친화도 | 한국장애인고용공단_장애인 표준사업장 실시간 조회 ([15119304](https://www.data.go.kr/data/15119304/openapi.do)), 한국장애인고용공단_장애인 구인 실시간 현황 ([15117692](https://www.data.go.kr/data/15117692/openapi.do)) | 표준사업장: `compName`, `compBizNo`, `authDate`, `cancelDate`, `compTypeNm` / 공고: `busplaName`, `compAddr`, `regagnName`, `offerregDt`, `regDt` | 사용 없음 |
-| 접근성 요약 점수 | 교통/보행/편의시설/저상버스/KRIC/ODsay 메타데이터 (아래 세부 목록) | 이동지원센터, KRIC 위치/동선, 서울 리프트, 출입구 리프트, 도보네트워크, 버스정류장, 신호등, 횡단보도, 코레일 편의시설, 경사로, 저상버스, ODsay 통근 메타데이터 | 필수: 거주지 상세주소, 장애 유형, 장애 정도 / 선택: 이동 가능 범위, 보조기기, 필요 지원사항 |
+| 접근성 요약 점수 | 교통/보행/편의시설/저상버스/KRIC/내부 통근 추정 메타데이터 (아래 세부 목록) | 이동지원센터, KRIC 위치/동선, 서울 리프트, 출입구 리프트, 도보네트워크, 버스정류장, 신호등, 횡단보도, 코레일 편의시설, 경사로, 저상버스, Bridgework 통근 추정 메타데이터 | 필수: 거주지 상세주소, 장애 유형, 장애 정도 / 선택: 이동 가능 범위, 보조기기, 필요 지원사항 |
 
 #### 접근성 요약 점수 데이터 출처 상세
 
@@ -304,7 +304,7 @@ React Frontend
 - 한국철도공사_편의시설정보 ([15125774](https://www.data.go.kr/data/15125774/openapi.do#/API%20목록/weekPersonFacilities))
 - 서울교통공사_휠체어경사로 설치 현황 ([OA-13116](https://data.seoul.go.kr/dataList/OA-13116/S/1/datasetView.do))
 - 서울시 저상버스 도입 노선 및 노선별 보유율 ([OA-22229](https://data.seoul.go.kr/dataList/OA-22229/F/1/datasetView.do))
-- ODsay 대중교통 길찾기 API(외부 교통 메타데이터)
+- Bridgework 내부 대중교통 유사 추정 메타데이터
 
 ---
 
